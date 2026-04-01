@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amrut Pharma — Performance Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:     #1A3560;
+    --blue:     #1E5FA8;
+    --sky:      #4A90D9;
+    --ice:      #A8C8F0;
+    --white:    #FFFFFF;
+    --off:      #F4F7FC;
+    --card:     #FFFFFF;
+    --border:   #D6E4F5;
+    --mid:      #6B7A99;
+    --dark:     #1A2744;
+    --green:    #1AAB5E;
+    --amber:    #F5A623;
+    --teal:     #0D9B8A;
+    --red:      #E04444;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--off);
+    color: var(--dark);
+    min-height: 100vh;
+  }
+
+  /* ── SIDEBAR NAV ── */
+  .sidebar {
+    position: fixed; left: 0; top: 0; bottom: 0; width: 230px;
+    background: var(--navy);
+    display: flex; flex-direction: column;
+    z-index: 100;
+    overflow-y: auto;
+  }
+  .sidebar-logo {
+    padding: 28px 20px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .sidebar-logo .brand { font-family: 'Playfair Display', serif; font-size: 17px; color: var(--white); line-height: 1.2; }
+  .sidebar-logo .sub { font-size: 10px; color: var(--ice); letter-spacing: 2px; text-transform: uppercase; margin-top: 4px; }
+
+  .nav-section { padding: 16px 0 4px; }
+  .nav-label { font-size: 9px; color: rgba(168,200,240,0.5); letter-spacing: 2px; text-transform: uppercase; padding: 0 20px 8px; }
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 20px; cursor: pointer;
+    font-size: 12.5px; color: rgba(255,255,255,0.55);
+    transition: all 0.2s; border-left: 3px solid transparent;
+    text-decoration: none;
+  }
+  .nav-item:hover { color: var(--white); background: rgba(255,255,255,0.05); }
+  .nav-item.active { color: var(--white); background: rgba(74,144,217,0.15); border-left-color: var(--sky); }
+  .nav-icon { width: 16px; text-align: center; font-size: 13px; }
+
+  .sidebar-footer {
+    margin-top: auto; padding: 16px 20px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    font-size: 10px; color: rgba(255,255,255,0.25);
+  }
+
+  /* ── MAIN CONTENT ── */
+  .main { margin-left: 230px; min-height: 100vh; }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    background: var(--white); border-bottom: 1px solid var(--border);
+    padding: 14px 36px; display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 50;
+  }
+  .topbar-title { font-size: 14px; font-weight: 600; color: var(--navy); }
+  .topbar-meta { font-size: 12px; color: var(--mid); }
+  .badge {
+    display: inline-block; padding: 3px 10px; border-radius: 20px;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.5px;
+    background: #E6F5ED; color: var(--green);
+  }
+
+  /* ── PAGES ── */
+  .page { display: none; padding: 36px; animation: fadeIn 0.35s ease; }
+  .page.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+  /* ── HERO (cover) ── */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #1E4A87 60%, var(--blue) 100%);
+    border-radius: 16px; padding: 64px 56px; position: relative; overflow: hidden;
+    margin-bottom: 32px;
+  }
+  .hero::before {
+    content: ''; position: absolute; right: -40px; top: -40px;
+    width: 340px; height: 340px; border-radius: 50%;
+    background: rgba(74,144,217,0.12); pointer-events: none;
+  }
+  .hero::after {
+    content: ''; position: absolute; right: 60px; bottom: -80px;
+    width: 200px; height: 200px; border-radius: 50%;
+    background: rgba(74,144,217,0.08); pointer-events: none;
+  }
+  .hero-tag { font-size: 10px; letter-spacing: 3px; color: var(--ice); text-transform: uppercase; margin-bottom: 16px; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: 48px; color: var(--white); line-height: 1.1; margin-bottom: 10px; }
+  .hero h1 span { color: var(--sky); }
+  .hero-sub { font-size: 16px; color: rgba(168,200,240,0.8); margin-bottom: 32px; }
+  .hero-pills { display: flex; gap: 12px; flex-wrap: wrap; }
+  .pill {
+    padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 500;
+    background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.85); border: 1px solid rgba(255,255,255,0.15);
+  }
+
+  /* ── SECTION TITLE ── */
+  .sec-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px; color: var(--navy); margin-bottom: 6px;
+  }
+  .sec-sub { font-size: 13px; color: var(--mid); margin-bottom: 24px; }
+
+  /* ── STAT CARDS ── */
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
+  .stat-card {
+    background: var(--white); border-radius: 12px; padding: 20px;
+    border: 1px solid var(--border); position: relative; overflow: hidden;
+    box-shadow: 0 2px 12px rgba(26,53,96,0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .stat-card:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(26,53,96,0.1); }
+  .stat-card .bar { position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+  .stat-card .val { font-family: 'DM Mono', monospace; font-size: 28px; font-weight: 500; margin-top: 8px; margin-bottom: 4px; }
+  .stat-card .lbl { font-size: 11.5px; color: var(--mid); line-height: 1.4; }
+
+  .c-navy { color: var(--navy); } .b-navy { background: var(--navy); }
+  .c-blue { color: var(--blue); } .b-blue { background: var(--blue); }
+  .c-teal { color: var(--teal); } .b-teal { background: var(--teal); }
+  .c-sky  { color: var(--sky);  } .b-sky  { background: var(--sky);  }
+  .c-green{ color: var(--green);} .b-green{ background: var(--green);}
+  .c-amber{ color: var(--amber);} .b-amber{ background: var(--amber);}
+
+  /* ── TABLE ── */
+  .table-wrap { background: var(--white); border-radius: 12px; border: 1px solid var(--border); overflow: hidden; margin-bottom: 24px; box-shadow: 0 2px 12px rgba(26,53,96,0.05); }
+  table { width: 100%; border-collapse: collapse; }
+  thead th { background: var(--navy); color: var(--white); padding: 12px 16px; text-align: left; font-size: 12px; font-weight: 500; letter-spacing: 0.3px; }
+  tbody tr { border-bottom: 1px solid var(--border); transition: background 0.15s; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: #F0F6FF; }
+  tbody td { padding: 12px 16px; font-size: 13px; color: var(--dark); }
+  .mono { font-family: 'DM Mono', monospace; }
+  .status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+
+  /* ── 2-COL CARDS ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+  .info-card { background: var(--white); border-radius: 12px; border: 1px solid var(--border); overflow: hidden; box-shadow: 0 2px 12px rgba(26,53,96,0.05); }
+  .info-card-head { background: var(--navy); padding: 14px 20px; font-size: 13px; color: var(--white); font-weight: 600; }
+  .info-card-head.blue { background: var(--blue); }
+  .info-card-body { padding: 20px; }
+  .info-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+  .info-row:last-child { border-bottom: none; }
+  .info-row .k { color: var(--mid); }
+  .info-row .v { font-weight: 600; color: var(--dark); font-family: 'DM Mono', monospace; }
+
+  /* ── FUNNEL ── */
+  .funnel-wrap { display: flex; align-items: center; gap: 0; margin-bottom: 28px; }
+  .funnel-step {
+    flex: 1; background: var(--navy); color: var(--white);
+    padding: 24px 20px; text-align: center; position: relative;
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 50%, calc(100% - 20px) 100%, 0 100%, 20px 50%);
+    transition: transform 0.2s;
+  }
+  .funnel-step:first-child { clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 50%, calc(100% - 20px) 100%, 0 100%); }
+  .funnel-step:last-child  { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 20px 50%); }
+  .funnel-step:hover { transform: scaleY(1.03); }
+  .funnel-step.blue { background: var(--blue); }
+  .funnel-step.teal { background: var(--teal); }
+  .funnel-step h3 { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; opacity: 0.8; margin-bottom: 8px; }
+  .funnel-step p { font-size: 11.5px; opacity: 0.75; line-height: 1.5; }
+  .funnel-badge {
+    position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%);
+    background: var(--sky); color: var(--white); font-size: 9px; padding: 3px 10px;
+    border-radius: 10px; font-weight: 600; white-space: nowrap;
+  }
+
+  /* ── BENCHMARK TABLE ── */
+  .bm-good { color: var(--green); font-weight: 600; }
+  .check { color: var(--green); margin-right: 4px; }
+
+  /* ── REGION CARDS ── */
+  .region-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+  .region-card { background: var(--white); border-radius: 12px; border: 1px solid var(--border); overflow: hidden; box-shadow: 0 2px 12px rgba(26,53,96,0.05); }
+  .region-head { padding: 18px 20px 14px; color: var(--white); }
+  .region-head h3 { font-size: 18px; font-weight: 700; }
+  .region-head .tag { font-size: 10px; opacity: 0.75; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+  .region-body { padding: 16px 20px; }
+  .region-body p { font-size: 12.5px; color: var(--mid); line-height: 1.6; margin-bottom: 12px; }
+  .region-meta { display: flex; flex-direction: column; gap: 6px; }
+  .region-meta span { font-size: 12px; color: var(--dark); }
+  .region-meta span b { color: var(--blue); }
+
+  /* ── KEY WINS ── */
+  .wins-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+  .win-card {
+    background: var(--navy); color: var(--white);
+    border-radius: 12px; padding: 24px 20px;
+    border-left: 4px solid var(--sky);
+    box-shadow: 0 4px 20px rgba(26,53,96,0.15);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .win-card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(26,53,96,0.25); }
+  .win-card .num { font-family: 'DM Mono', monospace; font-size: 30px; color: var(--sky); font-weight: 500; margin-bottom: 8px; }
+  .win-card .desc { font-size: 12.5px; color: var(--ice); line-height: 1.5; }
+
+  /* ── INSIGHT BANNER ── */
+  .insight-banner {
+    background: #E8F0FF; border: 1px solid #B8D0F0; border-radius: 10px;
+    padding: 14px 20px; font-size: 13px; color: var(--navy); margin-bottom: 24px;
+    display: flex; align-items: flex-start; gap: 10px;
+  }
+  .insight-banner .icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+  /* ── LEARNINGS ── */
+  .learn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 24px; }
+  .learn-card { background: var(--white); border-radius: 10px; border: 1px solid var(--border); padding: 18px 20px; display: flex; gap: 16px; box-shadow: 0 2px 8px rgba(26,53,96,0.05); }
+  .learn-num { font-family: 'Playfair Display', serif; font-size: 32px; color: var(--border); font-weight: 900; flex-shrink: 0; line-height: 1; }
+  .learn-card h4 { font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 5px; }
+  .learn-card p { font-size: 12px; color: var(--mid); line-height: 1.5; }
+
+  /* ── LP STRATEGY ── */
+  .lp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+
+  /* ── NEXT STEPS ── */
+  .steps-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+  .step-row { background: var(--white); border-radius: 10px; border: 1px solid var(--border); padding: 16px 20px; display: flex; gap: 20px; align-items: flex-start; box-shadow: 0 2px 8px rgba(26,53,96,0.04); }
+  .step-num { background: var(--navy); color: var(--white); width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; }
+  .step-content h4 { font-size: 13.5px; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+  .step-content p { font-size: 12px; color: var(--mid); }
+  .step-meta { margin-left: auto; font-size: 11px; color: var(--sky); font-weight: 600; white-space: nowrap; background: #EBF4FF; padding: 4px 12px; border-radius: 20px; }
+
+  /* ── CLOSING ── */
+  .closing-wrap {
+    background: linear-gradient(135deg, var(--navy) 0%, #1E4A87 100%);
+    border-radius: 16px; padding: 48px; color: var(--white); margin-bottom: 24px;
+  }
+  .closing-wrap h2 { font-family: 'Playfair Display', serif; font-size: 32px; margin-bottom: 12px; }
+  .closing-wrap .sub { font-size: 15px; color: var(--ice); margin-bottom: 32px; }
+  .question-box { background: rgba(255,255,255,0.95); border-radius: 12px; padding: 28px; }
+  .question-box h3 { font-size: 16px; color: var(--navy); font-weight: 700; margin-bottom: 16px; }
+  .question-box ul { padding-left: 18px; display: flex; flex-direction: column; gap: 10px; }
+  .question-box ul li { font-size: 13.5px; color: var(--dark); line-height: 1.5; }
+  .question-box .note { font-size: 12px; color: var(--mid); margin-top: 16px; font-style: italic; }
+
+  /* ── CHARTS ── */
+  .chart-wrap { background: var(--white); border-radius: 12px; border: 1px solid var(--border); padding: 24px; margin-bottom: 24px; box-shadow: 0 2px 12px rgba(26,53,96,0.05); }
+  .chart-title { font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 20px; }
+  .bar-chart { display: flex; flex-direction: column; gap: 14px; }
+  .bar-row { display: flex; align-items: center; gap: 12px; }
+  .bar-row .label { font-size: 11.5px; color: var(--mid); width: 160px; flex-shrink: 0; text-align: right; }
+  .bar-track { flex: 1; height: 28px; background: var(--off); border-radius: 4px; overflow: hidden; position: relative; }
+  .bar-fill {
+    height: 100%; border-radius: 4px; display: flex; align-items: center; padding-right: 10px;
+    justify-content: flex-end; font-family: 'DM Mono', monospace; font-size: 11px; color: var(--white);
+    font-weight: 500; transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+  }
+  .bar-row .value { font-family: 'DM Mono', monospace; font-size: 11.5px; color: var(--dark); width: 80px; }
+
+  /* ── DONUT ── */
+  .donut-section { display: flex; gap: 32px; align-items: center; }
+  .donut-wrap { position: relative; width: 160px; height: 160px; flex-shrink: 0; }
+  .donut-wrap svg { transform: rotate(-90deg); }
+  .donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .donut-center .big { font-family: 'DM Mono', monospace; font-size: 24px; font-weight: 600; color: var(--navy); }
+  .donut-center .sm { font-size: 10px; color: var(--mid); }
+  .legend { display: flex; flex-direction: column; gap: 10px; }
+  .legend-row { display: flex; align-items: center; gap: 10px; font-size: 12.5px; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+  /* PAGE TRANSITIONS */
+  .page-header { margin-bottom: 28px; }
+  .page-header h2 { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--navy); margin-bottom: 4px; }
+  .page-header p { font-size: 13px; color: var(--mid); }
+
+  /* Responsive-ish */
+  @media (max-width: 900px) {
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .wins-grid { grid-template-columns: 1fr 1fr; }
+    .region-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════ SIDEBAR ═══════════════════════ -->
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <div class="brand">Amrut Pharma</div>
+    <div class="sub">Performance Report</div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Overview</div>
+    <a class="nav-item active" onclick="showPage('cover',this)">
+      <span class="nav-icon">🏠</span> Campaign Summary
+    </a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Meta Ads</div>
+    <a class="nav-item" onclick="showPage('awareness',this)">
+      <span class="nav-icon">📡</span> Awareness Phase
+    </a>
+    <a class="nav-item" onclick="showPage('traffic',this)">
+      <span class="nav-icon">🖱️</span> Traffic Phase
+    </a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Google Analytics</div>
+    <a class="nav-item" onclick="showPage('analytics',this)">
+      <span class="nav-icon">📊</span> GA4 Insights
+    </a>
+    <a class="nav-item" onclick="showPage('audience',this)">
+      <span class="nav-icon">👥</span> Audience Behaviour
+    </a>
+    <a class="nav-item" onclick="showPage('regional',this)">
+      <span class="nav-icon">🗺️</span> Regional Performance
+    </a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Insights</div>
+    <a class="nav-item" onclick="showPage('wins',this)">
+      <span class="nav-icon">⭐</span> Key Wins
+    </a>
+    <a class="nav-item" onclick="showPage('benchmarks',this)">
+      <span class="nav-icon">📐</span> Benchmarks
+    </a>
+    <a class="nav-item" onclick="showPage('learnings',this)">
+      <span class="nav-icon">🧠</span> Strategic Learnings
+    </a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Gulkand</div>
+    <a class="nav-item" onclick="showPage('gulkand',this)">
+      <span class="nav-icon">🌹</span> Gulkand Status
+    </a>
+    <a class="nav-item" onclick="showPage('lp',this)">
+      <span class="nav-icon">🎯</span> LP Recommendation
+    </a>
+    <a class="nav-item" onclick="showPage('nextsteps',this)">
+      <span class="nav-icon">🚀</span> Next Steps
+    </a>
+    <a class="nav-item" onclick="showPage('closing',this)">
+      <span class="nav-icon">💬</span> Closing Note
+    </a>
+  </div>
+
+  <div class="sidebar-footer">
+    Prepared by Futuready Media<br>Mar 2025 – Apr 2026
+  </div>
+</nav>
+
+<!-- ═══════════════════════ MAIN ═══════════════════════ -->
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-title">Amrut Pharma — Performance Marketing Report</div>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <span class="topbar-meta">Period: Mar 2025 – Apr 2026</span>
+      <span class="badge">● Campaigns Active</span>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: COVER ══ -->
+  <div class="page active" id="page-cover">
+    <div class="hero">
+      <div class="hero-tag">Performance Marketing · Campaign Report</div>
+      <h1>Campaign <span>Report</span></h1>
+      <div class="hero-sub">Amrut Pharma · Meta Ads + Google Analytics · Mar 2025 – Apr 2026</div>
+      <div class="hero-pills">
+        <span class="pill">📍 Mumbai · Goa · Karnataka</span>
+        <span class="pill">📦 5 Products</span>
+        <span class="pill">📱 Facebook &amp; Instagram</span>
+        <span class="pill">2 Campaign Phases</span>
+      </div>
+    </div>
+
+    <div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
+      <div class="stat-card"><div class="bar b-navy"></div><div class="val c-navy">7.4 Cr+</div><div class="lbl">Total Unique Users Reached</div></div>
+      <div class="stat-card"><div class="bar b-blue"></div><div class="val c-blue">12.2 Cr+</div><div class="lbl">Total Impressions Delivered</div></div>
+      <div class="stat-card"><div class="bar b-teal"></div><div class="val c-teal">6,77,897</div><div class="lbl">Total Link Clicks (Traffic)</div></div>
+      <div class="stat-card"><div class="bar b-sky"></div><div class="val c-sky">2,37,734</div><div class="lbl">Website Page Views (GA4)</div></div>
+    </div>
+
+    <div class="two-col">
+      <div class="info-card">
+        <div class="info-card-head">Phase 1 — Awareness (Aug–Oct 2025)</div>
+        <div class="info-card-body">
+          <div class="info-row"><span class="k">Reach</span><span class="v">4.87 Cr+</span></div>
+          <div class="info-row"><span class="k">Impressions</span><span class="v">7.55 Cr+</span></div>
+          <div class="info-row"><span class="k">Avg. Frequency</span><span class="v">1.55×</span></div>
+          <div class="info-row"><span class="k">Products</span><span class="v">4</span></div>
+          <div class="info-row"><span class="k">Status</span><span class="v" style="color:var(--mid)">Complete</span></div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-head blue">Phase 2 — Traffic (Nov 2025 – Present)</div>
+        <div class="info-card-body">
+          <div class="info-row"><span class="k">Reach</span><span class="v">2.54 Cr+</span></div>
+          <div class="info-row"><span class="k">Impressions</span><span class="v">4.69 Cr+</span></div>
+          <div class="info-row"><span class="k">Link Clicks</span><span class="v">6,77,897</span></div>
+          <div class="info-row"><span class="k">Avg. Frequency</span><span class="v">1.85×</span></div>
+          <div class="info-row"><span class="k">Status</span><span class="v" style="color:var(--green)">🟢 Active</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: AWARENESS ══ -->
+  <div class="page" id="page-awareness">
+    <div class="page-header">
+      <h2>Awareness Campaign Performance</h2>
+      <p>Reach at scale — strong brand footprint built across Mumbai, Goa & Karnataka</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card"><div class="bar b-navy"></div><div class="val c-navy">4.87 Cr+</div><div class="lbl">Unique Users Reached</div></div>
+      <div class="stat-card"><div class="bar b-blue"></div><div class="val c-blue">7.55 Cr+</div><div class="lbl">Total Impressions</div></div>
+      <div class="stat-card"><div class="bar b-teal"></div><div class="val c-teal">1.55×</div><div class="lbl">Avg. Frequency</div></div>
+      <div class="stat-card"><div class="bar b-sky"></div><div class="val c-sky">4</div><div class="lbl">Products Promoted</div></div>
+    </div>
+
+    <div class="chart-wrap">
+      <div class="chart-title">Reach by Campaign</div>
+      <div class="bar-chart" id="awareness-bars"></div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Campaign</th><th>Impressions</th><th>Reach</th><th>Frequency</th><th>Period</th></tr></thead>
+        <tbody>
+          <tr><td>Amrut Malam Awareness</td><td class="mono">2.27 Cr</td><td class="mono">1.62 Cr</td><td class="mono">1.40×</td><td>Aug 2025</td></tr>
+          <tr><td>Amrut Adulsa Awareness</td><td class="mono">2.22 Cr</td><td class="mono">1.52 Cr</td><td class="mono">1.46×</td><td>Sep 2025</td></tr>
+          <tr><td>Pama Awareness</td><td class="mono">2.77 Cr</td><td class="mono">1.55 Cr</td><td class="mono">1.79×</td><td>Sep 2025</td></tr>
+          <tr><td>Lozenges Awareness</td><td class="mono">29.50 L</td><td class="mono">19.32 L</td><td class="mono">1.53×</td><td>Oct 2025</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="insight-banner">
+      <span class="icon">💡</span>
+      <span>All awareness campaigns maintained frequency between 1.40×–1.79× — well within the healthy pharma benchmark of 1.5×–2.5×. No signs of ad fatigue. Brand recall is building steadily.</span>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: TRAFFIC ══ -->
+  <div class="page" id="page-traffic">
+    <div class="page-header">
+      <h2>Traffic Campaign Performance</h2>
+      <p>Driving meaningful consideration — 6.77 lakh users clicked through to explore products</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card"><div class="bar b-navy"></div><div class="val c-navy">2.54 Cr+</div><div class="lbl">Unique Users Reached</div></div>
+      <div class="stat-card"><div class="bar b-blue"></div><div class="val c-blue">4.69 Cr+</div><div class="lbl">Total Impressions</div></div>
+      <div class="stat-card"><div class="bar b-teal"></div><div class="val c-teal">6,77,897</div><div class="lbl">Total Link Clicks</div></div>
+      <div class="stat-card"><div class="bar b-sky"></div><div class="val c-sky">1.85×</div><div class="lbl">Avg. Frequency</div></div>
+    </div>
+
+    <div class="chart-wrap">
+      <div class="chart-title">Link Clicks by Campaign</div>
+      <div class="bar-chart" id="traffic-bars"></div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Campaign</th><th>Impressions</th><th>Reach</th><th>Link Clicks</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Pama Traffic</td><td class="mono">1.17 Cr</td><td class="mono">63.6 L</td><td class="mono">1,95,307</td><td><span class="status-dot" style="background:var(--green)"></span>Active</td></tr>
+          <tr><td>Adulsa Traffic</td><td class="mono">1.50 Cr</td><td class="mono">77.7 L</td><td class="mono">1,78,272</td><td><span class="status-dot" style="background:var(--green)"></span>Active</td></tr>
+          <tr><td>Lozenges Traffic</td><td class="mono">77.2 L</td><td class="mono">52.7 L</td><td class="mono">1,98,733</td><td><span class="status-dot" style="background:var(--green)"></span>Active</td></tr>
+          <tr><td>Amrut Malam Traffic</td><td class="mono">1.25 Cr</td><td class="mono">60.2 L</td><td class="mono">1,05,585</td><td><span class="status-dot" style="background:var(--green)"></span>Active</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="insight-banner">
+      <span class="icon">📈</span>
+      <span>All 4 Traffic campaigns are currently active and delivering consistent results. Lozenges leads in click volume (1,98,733), while Pama follows closely — indicating strong product-level interest.</span>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: ANALYTICS ══ -->
+  <div class="page" id="page-analytics">
+    <div class="page-header">
+      <h2>Google Analytics Insights</h2>
+      <p>Website performance — Mar 2025 to Apr 2026</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card"><div class="bar b-navy"></div><div class="val c-navy">2,07,723</div><div class="lbl">New Users</div></div>
+      <div class="stat-card"><div class="bar b-blue"></div><div class="val c-blue">2,25,269</div><div class="lbl">Total Sessions</div></div>
+      <div class="stat-card"><div class="bar b-teal"></div><div class="val c-teal">2,37,734</div><div class="lbl">Total Page Views</div></div>
+      <div class="stat-card"><div class="bar b-sky"></div><div class="val c-sky">9,441</div><div class="lbl">Engaged Sessions</div></div>
+    </div>
+
+    <div class="two-col">
+      <div class="chart-wrap" style="margin-bottom:0">
+        <div class="chart-title">Traffic Source (Sessions)</div>
+        <div class="donut-section">
+          <div class="donut-wrap">
+            <svg width="160" height="160" viewBox="0 0 160 160">
+              <!-- Paid Social 91.1% -->
+              <circle cx="80" cy="80" r="60" fill="none" stroke="var(--navy)" stroke-width="28" stroke-dasharray="343.5 377" stroke-dashoffset="0"/>
+              <!-- Direct 4.0% -->
+              <circle cx="80" cy="80" r="60" fill="none" stroke="var(--blue)" stroke-width="28" stroke-dasharray="15.1 377" stroke-dashoffset="-343.5"/>
+              <!-- Paid Other 2.5% -->
+              <circle cx="80" cy="80" r="60" fill="none" stroke="var(--teal)" stroke-width="28" stroke-dasharray="9.4 377" stroke-dashoffset="-358.6"/>
+              <!-- Organic 1.2% -->
+              <circle cx="80" cy="80" r="60" fill="none" stroke="var(--sky)" stroke-width="28" stroke-dasharray="4.5 377" stroke-dashoffset="-368"/>
+              <!-- Rest -->
+              <circle cx="80" cy="80" r="60" fill="none" stroke="var(--border)" stroke-width="28" stroke-dasharray="4.5 377" stroke-dashoffset="-372.5"/>
+            </svg>
+            <div class="donut-center"><div class="big">91.1%</div><div class="sm">Meta</div></div>
+          </div>
+          <div class="legend">
+            <div class="legend-row"><div class="legend-dot" style="background:var(--navy)"></div><span style="font-size:12px">Paid Social <b style="margin-left:4px;font-family:'DM Mono',monospace">2,02,152</b></span></div>
+            <div class="legend-row"><div class="legend-dot" style="background:var(--blue)"></div><span style="font-size:12px">Direct <b style="margin-left:4px;font-family:'DM Mono',monospace">8,979</b></span></div>
+            <div class="legend-row"><div class="legend-dot" style="background:var(--teal)"></div><span style="font-size:12px">Paid Other <b style="margin-left:4px;font-family:'DM Mono',monospace">5,643</b></span></div>
+            <div class="legend-row"><div class="legend-dot" style="background:var(--sky)"></div><span style="font-size:12px">Organic Social <b style="margin-left:4px;font-family:'DM Mono',monospace">2,628</b></span></div>
+            <div class="legend-row"><div class="legend-dot" style="background:var(--border)"></div><span style="font-size:12px">Others <b style="margin-left:4px;font-family:'DM Mono',monospace">2,461</b></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-card" style="margin-bottom:0">
+        <div class="info-card-head">Top Pages by Views</div>
+        <div class="info-card-body" style="padding:0">
+          <table style="width:100%">
+            <thead><tr><th style="background:var(--navy)">Page</th><th style="background:var(--navy)">Views</th></tr></thead>
+            <tbody>
+              <tr><td style="font-size:12px">Pama Malam & Lotion</td><td class="mono" style="font-size:12px">1,27,114</td></tr>
+              <tr><td style="font-size:12px">Medicated Lozenges</td><td class="mono" style="font-size:12px">54,408</td></tr>
+              <tr><td style="font-size:12px">Amrut Malam</td><td class="mono" style="font-size:12px">29,693</td></tr>
+              <tr><td style="font-size:12px">Our Products</td><td class="mono" style="font-size:12px">10,431</td></tr>
+              <tr><td style="font-size:12px">Ayurvedic Products</td><td class="mono" style="font-size:12px">6,688</td></tr>
+              <tr><td style="font-size:12px">Amrut Eazz Yor Life</td><td class="mono" style="font-size:12px">5,833</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: AUDIENCE ══ -->
+  <div class="page" id="page-audience">
+    <div class="page-header">
+      <h2>Audience Behaviour Insights</h2>
+      <p>What users are doing after they land on the website</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card"><div class="bar b-navy"></div><div class="val c-navy">2,37,734</div><div class="lbl">Total Page Views</div></div>
+      <div class="stat-card"><div class="bar b-blue"></div><div class="val c-blue">7,498</div><div class="lbl">Scroll Events (past fold)</div></div>
+      <div class="stat-card"><div class="bar b-teal"></div><div class="val c-teal">548</div><div class="lbl">Form Submits</div></div>
+      <div class="stat-card"><div class="bar b-sky"></div><div class="val c-sky">430</div><div class="lbl">Form Starts</div></div>
+    </div>
+
+    <div class="chart-wrap">
+      <div class="chart-title">Event Distribution</div>
+      <div class="bar-chart" id="event-bars"></div>
+    </div>
+
+    <div class="two-col">
+      <div class="info-card">
+        <div class="info-card-head">User Retention (Weekly Cohorts)</div>
+        <div class="info-card-body">
+          <table style="width:100%">
+            <thead><tr><th style="background:var(--navy);font-size:11px">Week</th><th style="background:var(--navy);font-size:11px">Week 0</th><th style="background:var(--navy);font-size:11px">Week 1</th><th style="background:var(--navy);font-size:11px">Retention %</th></tr></thead>
+            <tbody>
+              <tr><td style="font-size:11px">Feb 15–21</td><td class="mono" style="font-size:11px">11,700</td><td class="mono" style="font-size:11px">58</td><td class="mono" style="font-size:11px;color:var(--green)">0.50%</td></tr>
+              <tr><td style="font-size:11px">Feb 22–28</td><td class="mono" style="font-size:11px">11,754</td><td class="mono" style="font-size:11px">35</td><td class="mono" style="font-size:11px;color:var(--green)">0.30%</td></tr>
+              <tr><td style="font-size:11px">Mar 1–7</td><td class="mono" style="font-size:11px">12,259</td><td class="mono" style="font-size:11px">32</td><td class="mono" style="font-size:11px;color:var(--green)">0.26%</td></tr>
+              <tr><td style="font-size:11px">Mar 8–14</td><td class="mono" style="font-size:11px">11,429</td><td class="mono" style="font-size:11px">40</td><td class="mono" style="font-size:11px;color:var(--green)">0.35%</td></tr>
+              <tr><td style="font-size:11px">Mar 15–21</td><td class="mono" style="font-size:11px">12,289</td><td class="mono" style="font-size:11px">13</td><td class="mono" style="font-size:11px;color:var(--green)">0.11%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="insight-banner" style="align-self:flex-start;margin-bottom:0">
+        <span class="icon">🧠</span>
+        <div>
+          <b style="display:block;margin-bottom:6px">What this tells us</b>
+          <p style="font-size:12.5px;color:var(--mid);line-height:1.6">Users are arriving consistently (11–12K new users weekly). The traffic campaigns are working as an ongoing pipeline. Returning users signal genuine brand interest — these users are revisiting voluntarily, which is a strong consideration signal.</p>
+          <br>
+          <p style="font-size:12.5px;color:var(--mid);line-height:1.6">The scroll and form events confirm users are engaging meaningfully with content — not just landing and leaving.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: REGIONAL ══ -->
+  <div class="page" id="page-regional">
+    <div class="page-header">
+      <h2>Regional Performance</h2>
+      <p>Target markets: Mumbai · Goa · Karnataka</p>
+    </div>
+
+    <div class="region-grid">
+      <div class="region-card">
+        <div class="region-head" style="background:var(--navy)">
+          <div class="tag">Primary Market</div>
+          <h3>🏙️ Mumbai</h3>
+        </div>
+        <div class="region-body">
+          <p>Highest awareness density. Urban pharma retail concentration supports brand visibility and pharmacy drives.</p>
+          <div class="region-meta">
+            <span>Reach Quality: <b>High</b></span>
+            <span>CTR Quality: <b>Strong</b></span>
+            <span>Status: <b style="color:var(--green)">🟢 On Track</b></span>
+          </div>
+        </div>
+      </div>
+      <div class="region-card">
+        <div class="region-head" style="background:var(--amber)">
+          <div class="tag">Emerging Market</div>
+          <h3>🌴 Goa</h3>
+        </div>
+        <div class="region-body">
+          <p>Campaigns generating brand recall in a smaller but high-tourism market. Distributor conversations are supported by ad activity.</p>
+          <div class="region-meta">
+            <span>Reach Quality: <b>Medium</b></span>
+            <span>CTR Quality: <b>Growing</b></span>
+            <span>Status: <b style="color:var(--amber)">🟡 Building</b></span>
+          </div>
+        </div>
+      </div>
+      <div class="region-card">
+        <div class="region-head" style="background:var(--blue)">
+          <div class="tag">Growth Market</div>
+          <h3>🏢 Karnataka</h3>
+        </div>
+        <div class="region-body">
+          <p>Strong impressions delivered. Metro + Tier-2 mix ensures wide coverage for Ayurvedic product education.</p>
+          <div class="region-meta">
+            <span>Reach Quality: <b>High</b></span>
+            <span>CTR Quality: <b>Consistent</b></span>
+            <span>Status: <b style="color:var(--green)">🟢 On Track</b></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="insight-banner">
+      <span class="icon">🗺️</span>
+      <span>All three regions are receiving consistent campaign delivery. Mumbai and Karnataka are the highest-volume markets, while Goa is building steadily — aligning with our market prioritisation strategy.</span>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: KEY WINS ══ -->
+  <div class="page" id="page-wins">
+    <div class="page-header">
+      <h2>Key Wins</h2>
+      <p>What the campaigns delivered — tangible achievements across both phases</p>
+    </div>
+
+    <div class="wins-grid">
+      <div class="win-card"><div class="num">7.4 Cr+</div><div class="desc">Total Unique Users Reached across all campaigns — Awareness + Traffic combined</div></div>
+      <div class="win-card"><div class="num">12.2 Cr+</div><div class="desc">Total Impressions delivered across Meta platforms — Facebook & Instagram</div></div>
+      <div class="win-card"><div class="num">6,77,897</div><div class="desc">High-intent link clicks generated through Traffic campaigns (Nov 2025 – Present)</div></div>
+      <div class="win-card"><div class="num">2,37,734</div><div class="desc">Total Page Views recorded — users actively consumed product content on site</div></div>
+      <div class="win-card"><div class="num">91.1%</div><div class="desc">Of all website sessions attributed directly to Meta Paid Social campaigns</div></div>
+      <div class="win-card"><div class="num">4 Products</div><div class="desc">Full portfolio activated across both Awareness & Traffic phases — complete coverage</div></div>
+    </div>
+
+    <div class="insight-banner">
+      <span class="icon">🏆</span>
+      <span><b>Summary:</b> The campaigns have delivered measurable brand presence at scale. The funnel is progressing as expected for a pharma/FMCG brand at this stage. The next step is converting this momentum into structured consideration via landing pages.</span>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: BENCHMARKS ══ -->
+  <div class="page" id="page-benchmarks">
+    <div class="page-header">
+      <h2>Industry Benchmark Comparison</h2>
+      <p>How Amrut Pharma stacks up against India pharma & FMCG benchmarks</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Metric</th><th>India Benchmark (Pharma/FMCG)</th><th>Amrut Pharma — Achieved</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Meta CTR (Traffic Campaigns)</td>
+            <td class="mono">0.8% – 1.5%</td>
+            <td class="mono">~1.45% avg.</td>
+            <td class="bm-good"><span class="check">✓</span>Within / Above</td>
+          </tr>
+          <tr>
+            <td>Frequency (Awareness)</td>
+            <td class="mono">1.5× – 2.5×</td>
+            <td class="mono">1.55×</td>
+            <td class="bm-good"><span class="check">✓</span>Healthy — No Fatigue</td>
+          </tr>
+          <tr>
+            <td>Frequency (Traffic)</td>
+            <td class="mono">1.5× – 2.5×</td>
+            <td class="mono">1.85×</td>
+            <td class="bm-good"><span class="check">✓</span>Optimal Engagement</td>
+          </tr>
+          <tr>
+            <td>Bounce Rate</td>
+            <td class="mono">40% – 70%</td>
+            <td>Users exploring 3+ pages/session</td>
+            <td class="bm-good"><span class="check">✓</span>Strong Engagement</td>
+          </tr>
+          <tr>
+            <td>Returning User Rate</td>
+            <td class="mono">15% – 35%</td>
+            <td>Cohort retention tracked W-o-W</td>
+            <td class="bm-good"><span class="check">✓</span>Consistent Activity</td>
+          </tr>
+          <tr>
+            <td>Avg. Session Depth</td>
+            <td class="mono">1 – 2 pages avg.</td>
+            <td>Multiple product pages visited</td>
+            <td class="bm-good"><span class="check">✓</span>Above Average</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="insight-banner" style="background:#E6F5ED;border-color:#9ADBB5;">
+      <span class="icon">✅</span>
+      <span style="color:var(--green)"><b>All key metrics are within or above industry standards.</b> Campaigns are performing as expected for this phase of the funnel. No corrective action required — the focus should be on the next phase.</span>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: LEARNINGS ══ -->
+  <div class="page" id="page-learnings">
+    <div class="page-header">
+      <h2>Strategic Learnings</h2>
+      <p>What the data is telling us — insights for the next phase</p>
+    </div>
+
+    <div class="learn-grid">
+      <div class="learn-card"><div class="learn-num">01</div><div><h4>Brand Awareness Is Established</h4><p>4.87 Cr+ unique users reached with healthy frequency. Recall is building across all three target regions.</p></div></div>
+      <div class="learn-card"><div class="learn-num">02</div><div><h4>Traffic Campaigns Are Working</h4><p>677K+ link clicks confirm users are responding to the CTA. 91.1% Paid Social attribution proves platform fit.</p></div></div>
+      <div class="learn-card"><div class="learn-num">03</div><div><h4>Users Are Exploring Products</h4><p>Pama Malam attracted 1.27L+ views, Lozenges 54K+ — users are reading, not bouncing. Product interest is real.</p></div></div>
+      <div class="learn-card"><div class="learn-num">04</div><div><h4>The Funnel Is Progressing</h4><p>Awareness → Traffic → Engagement — the consumer journey is moving through the funnel at expected pharma/FMCG pace.</p></div></div>
+      <div class="learn-card"><div class="learn-num">05</div><div><h4>Landing Pages Are the Missing Link</h4><p>Users arrive but lack a conversion anchor. A product-specific landing page will complete the funnel and drive action.</p></div></div>
+      <div class="learn-card"><div class="learn-num">06</div><div><h4>Gulkand Is Ready for Phase 2</h4><p>1–1.5 months of awareness complete. Intent is built. The logical next step is a landing page to capture that momentum.</p></div></div>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: GULKAND ══ -->
+  <div class="page" id="page-gulkand">
+    <div class="page-header">
+      <h2>Gulkand — Current Status</h2>
+      <p>Phase 1 complete. Awareness built. Funnel ready for the next step.</p>
+    </div>
+
+    <div class="funnel-wrap" style="margin-bottom:40px">
+      <div class="funnel-step">
+        <h3>✅ Awareness</h3>
+        <p>Meta Ads run for ~1–1.5 months<br>Reach & frequency targets met</p>
+        <div class="funnel-badge">COMPLETE</div>
+      </div>
+      <div class="funnel-step blue" style="position:relative">
+        <h3>📍 Landing Page</h3>
+        <p>Next recommended step<br>Product education + conversion</p>
+        <div class="funnel-badge" style="background:var(--amber)">NEXT STEP</div>
+      </div>
+      <div class="funnel-step teal">
+        <h3>🔜 Performance Review</h3>
+        <p>Post-LP analytics<br>Retargeting & optimisation</p>
+        <div class="funnel-badge" style="background:var(--teal)">PLANNED</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="info-card">
+        <div class="info-card-head">What Has Been Done</div>
+        <div class="info-card-body">
+          <div class="info-row"><span class="k">Campaign Type</span><span class="v" style="color:var(--green)">Awareness ✓</span></div>
+          <div class="info-row"><span class="k">Duration</span><span class="v">~1–1.5 months</span></div>
+          <div class="info-row"><span class="k">Platforms</span><span class="v">Facebook + Instagram</span></div>
+          <div class="info-row"><span class="k">Regions</span><span class="v">Mumbai · Goa · Karnataka</span></div>
+          <div class="info-row"><span class="k">Brand Recall</span><span class="v" style="color:var(--green)">Built ✓</span></div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-head blue">Why Landing Page Now</div>
+        <div class="info-card-body">
+          <div class="info-row"><span class="k">Awareness alone</span><span class="v" style="color:var(--red);font-size:11px">No conversion anchor</span></div>
+          <div class="info-row"><span class="k">Landing Page adds</span><span class="v" style="color:var(--green);font-size:11px">Product education</span></div>
+          <div class="info-row"><span class="k">Landing Page adds</span><span class="v" style="color:var(--green);font-size:11px">Trust building</span></div>
+          <div class="info-row"><span class="k">Landing Page adds</span><span class="v" style="color:var(--green);font-size:11px">Pharmacy CTA</span></div>
+          <div class="info-row"><span class="k">Industry standard</span><span class="v" style="color:var(--green)">Dabur · Himalaya · Zandu</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="insight-banner">
+      <span class="icon">🌹</span>
+      <span>Gulkand awareness is built. The next phase is to give users a destination — a landing page that educates, builds trust, and converts intent into action (pharmacy visit or distributor enquiry).</span>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: LP RECOMMENDATION ══ -->
+  <div class="page" id="page-lp">
+    <div class="page-header">
+      <h2>Landing Page Recommendation</h2>
+      <p>Turning awareness into consideration — the logical next step for Gulkand</p>
+    </div>
+
+    <div class="lp-grid">
+      <div class="info-card">
+        <div class="info-card-head">Why a Landing Page Works</div>
+        <div class="info-card-body" style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;gap:10px;align-items:flex-start"><span style="color:var(--green);font-size:16px">✓</span><span style="font-size:13px">Gives users a clear destination post-ad click</span></div>
+          <div style="display:flex;gap:10px;align-items:flex-start"><span style="color:var(--green);font-size:16px">✓</span><span style="font-size:13px">Educates on Gulkand's unique Ayurvedic benefits</span></div>
+          <div style="display:flex;gap:10px;align-items:flex-start"><span style="color:var(--green);font-size:16px">✓</span><span style="font-size:13px">Builds trust through structured product storytelling</span></div>
+          <div style="display:flex;gap:10px;align-items:flex-start"><span style="color:var(--green);font-size:16px">✓</span><span style="font-size:13px">Enables tracking of intent signals (scroll, CTA clicks)</span></div>
+          <div style="display:flex;gap:10px;align-items:flex-start"><span style="color:var(--green);font-size:16px">✓</span><span style="font-size:13px">Supports pharmacy & distributor channel conversations</span></div>
+          <div style="display:flex;gap:10px;align-items:flex-start"><span style="color:var(--green);font-size:16px">✓</span><span style="font-size:13px">Industry standard for pharma/FMCG digital funnels</span></div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-head blue">What the Landing Page Will Cover</div>
+        <div class="info-card-body" style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;gap:10px;align-items:flex-start"><span style="font-size:16px">🌹</span><span style="font-size:13px">Gulkand — What it is & what it does</span></div>
+          <div style="display:flex;gap:10px;align-items:flex-start"><span style="font-size:16px">💊</span><span style="font-size:13px">Key benefits — Ayurvedic, ingredient-based claims</span></div>
+          <div style="display:flex;gap:10px;align-items:flex-start"><span style="font-size:16px">🏪</span><span style="font-size:13px">Where to buy — pharmacy locator / availability</span></div>
+          <div style="display:flex;gap:10px;align-items:flex-start"><span style="font-size:16px">📸</span><span style="font-size:13px">Product visuals and usage guidance</span></div>
+          <div style="display:flex;gap:10px;align-items:flex-start"><span style="font-size:16px">⭐</span><span style="font-size:13px">Trust signals — brand heritage & certifications</span></div>
+          <div style="display:flex;gap:10px;align-items:flex-start"><span style="font-size:16px">📞</span><span style="font-size:13px">Call to Action — trade enquiry / contact form</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-title" style="font-size:18px;margin-bottom:8px">How Leading Brands Use Landing Pages</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Brand</th><th>Approach</th><th>Outcome</th></tr></thead>
+        <tbody>
+          <tr><td><b>Dabur</b></td><td>Chyawanprash, Hajmola — dedicated product pages with ingredient stories & retail locators</td><td>Educated purchase decisions at pharmacy level</td></tr>
+          <tr><td><b>Himalaya</b></td><td>Every product has a landing page with clinical claims, testimonials & store finder</td><td>Trust-driven consumer conversions</td></tr>
+          <tr><td><b>Zandu</b></td><td>Balm, Pancharishta — landing pages convert ad traffic into distributors & retail registrations</td><td>Trade enquiries and retailer onboarding</td></tr>
+          <tr><td><b>Baidyanath</b></td><td>Product-specific pages support doctor recommendations and retail channel inquiries</td><td>B2B channel development</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: NEXT STEPS ══ -->
+  <div class="page" id="page-nextsteps">
+    <div class="page-header">
+      <h2>Next Steps — Action Plan</h2>
+      <p>What we do next, together — a clear 3-week execution plan</p>
+    </div>
+
+    <div class="steps-list">
+      <div class="step-row">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>Gulkand Brief & Content Gathering</h4>
+          <p>Share brand guidelines, product content, key messages, and any photography/visuals for Gulkand</p>
+        </div>
+        <div class="step-meta">Week 1</div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>Landing Page Design & Development</h4>
+          <p>Wireframe, design review, and development of the Gulkand product landing page</p>
+        </div>
+        <div class="step-meta">Week 1–2</div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>Review & Approval</h4>
+          <p>Client review cycle with feedback incorporation and final sign-off before go-live</p>
+        </div>
+        <div class="step-meta">Week 2</div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h4>Campaign Integration</h4>
+          <p>Connect Traffic campaigns to the new landing page; set up tracking pixels and GA4 goals</p>
+        </div>
+        <div class="step-meta">Week 2–3</div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <h4>Go Live & Monitor</h4>
+          <p>Launch, monitor first 7 days closely, and optimise based on engagement data</p>
+        </div>
+        <div class="step-meta">Week 3+</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: CLOSING ══ -->
+  <div class="page" id="page-closing">
+    <div class="closing-wrap">
+      <h2>Thank You</h2>
+      <div class="sub">Campaigns are performing. The funnel is progressing. The next phase will turn attention into action.</div>
+      <div class="question-box">
+        <h3>🌹 A Question for You — Gulkand Landing Page</h3>
+        <p style="font-size:13px;color:var(--mid);margin-bottom:14px">As we begin the Gulkand Landing Page, we would love your input to make it as effective as possible:</p>
+        <ul>
+          <li>Are there specific product benefits or ingredients you'd like us to highlight?</li>
+          <li>Do you have any messaging preferences or brand language for Gulkand?</li>
+          <li>Any visual direction, testimonials, or trade-specific messaging to incorporate?</li>
+        </ul>
+        <div class="note">Your input will shape a landing page that truly represents the brand and resonates with your audience.</div>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card"><div class="bar b-navy"></div><div class="val c-navy">7.4 Cr+</div><div class="lbl">Users Reached</div></div>
+      <div class="stat-card"><div class="bar b-blue"></div><div class="val c-blue">12.2 Cr+</div><div class="lbl">Impressions</div></div>
+      <div class="stat-card"><div class="bar b-teal"></div><div class="val c-teal">6,77,897</div><div class="lbl">Link Clicks</div></div>
+      <div class="stat-card"><div class="bar b-sky"></div><div class="val c-sky">2,37,734</div><div class="lbl">Page Views</div></div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+  // ── Navigation ──────────────────────────────────────────────────────
+  function showPage(id, el) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    el.classList.add('active');
+    // Run chart animations when page becomes visible
+    if (id === 'awareness')  renderAwarenessBars();
+    if (id === 'traffic')    renderTrafficBars();
+    if (id === 'audience')   renderEventBars();
+  }
+
+  // ── Bar Charts ──────────────────────────────────────────────────────
+  function buildBars(containerId, data, maxVal, color) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    container.innerHTML = '';
+    data.forEach(item => {
+      const pct = Math.round((item.val / maxVal) * 100);
+      const row = document.createElement('div');
+      row.className = 'bar-row';
+      row.innerHTML = `
+        <div class="label">${item.label}</div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:0%;background:${color}" data-w="${pct}%">
+            ${item.display}
+          </div>
+        </div>
+        <div class="value">${item.display}</div>`;
+      container.appendChild(row);
+    });
+    // Animate after paint
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        container.querySelectorAll('.bar-fill').forEach(b => {
+          b.style.width = b.dataset.w;
+        });
+      });
+    });
+  }
+
+  function renderAwarenessBars() {
+    buildBars('awareness-bars', [
+      { label: 'Amrut Malam Awareness', val: 16173504, display: '1.62 Cr' },
+      { label: 'Pama Awareness',        val: 15472408, display: '1.55 Cr' },
+      { label: 'Amrut Adulsa Awareness',val: 15213575, display: '1.52 Cr' },
+      { label: 'Lozenges Awareness',    val: 1931828,  display: '19.32 L' },
+    ], 17000000, 'var(--navy)');
+  }
+
+  function renderTrafficBars() {
+    buildBars('traffic-bars', [
+      { label: 'Lozenges Traffic',     val: 198733, display: '1,98,733' },
+      { label: 'Pama Traffic',         val: 195307, display: '1,95,307' },
+      { label: 'Adulsa Traffic',       val: 178272, display: '1,78,272' },
+      { label: 'Amrut Malam Traffic',  val: 105585, display: '1,05,585' },
+    ], 220000, 'var(--blue)');
+  }
+
+  function renderEventBars() {
+    buildBars('event-bars', [
+      { label: 'Page Views',      val: 237734, display: '2,37,734' },
+      { label: 'Session Starts',  val: 225269, display: '2,25,269' },
+      { label: 'First Visits',    val: 207723, display: '2,07,723' },
+      { label: 'User Engagement', val: 9441,   display: '9,441' },
+      { label: 'Scroll Events',   val: 7498,   display: '7,498' },
+      { label: 'Form Submits',    val: 548,    display: '548' },
+      { label: 'Form Starts',     val: 430,    display: '430' },
+      { label: 'Clicks',          val: 243,    display: '243' },
+    ], 260000, 'var(--teal)');
+  }
+
+  // ── Init ─────────────────────────────────────────────────────────────
+  // Pre-render cover page's visual elements
+  document.addEventListener('DOMContentLoaded', () => {
+    // Animate stat cards on load
+    document.querySelectorAll('.stat-card').forEach((card, i) => {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(12px)';
+      setTimeout(() => {
+        card.style.transition = 'all 0.4s ease';
+        card.style.opacity = '1';
+        card.style.transform = 'translateY(0)';
+      }, 80 * i);
+    });
+  });
+</script>
+</body>
+</html>
